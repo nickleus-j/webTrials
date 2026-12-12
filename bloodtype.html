@@ -214,7 +214,7 @@
             const label = document.createElement("p");
             label.className = "blood-universal-label";
             label.textContent =
-              specialType === "O-" ? "✓ Universal Donor" : "✓ Universal Recipient";
+              specialType === "O-" ? "Universal Donor" : "Universal Recipient";
             compatCell.appendChild(label);
           }
 
@@ -228,9 +228,7 @@
       }
 
       const table = generateBloodTypeTable(bloodCompatibility);
-      window.addEventListener("load", () => {
-        document.body.appendChild(table);
-      });
+      window.addEventListener("load", () => {document.body.appendChild(table); });
     </script>
   </head>
   <body>
