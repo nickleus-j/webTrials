@@ -5,7 +5,7 @@ int SumOfSquares(int x,int y){
 void DoubleLoopPrint(int n){
     for(int i=1;i<=n;i++){
         for(int j=1;j<=n;j++){
-            printf("o");
+            printf("O");
         }
         printf("\n");
     }
@@ -19,7 +19,6 @@ int main(){
     printf("Enter another Integer: ");
     scanf("%d%c",&b,&c);
     printf("Sum of the squares of %d and %d = %d ",a,b,SumOfSquares(a,b));
-    //printf("Enter the size of the square matrix: ");
     DoubleLoopPrint(a);
     return 0;
 }
