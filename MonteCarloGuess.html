@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Monte Carlo Number Guesser</title>
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      max-width: 640px;
+      margin: 40px auto;
+      padding: 0 16px;
+      color: #222;
+    }
+
+    label {
+      display: block;
+      margin: 16px 0 6px;
+      font-weight: 600;
+    }
+
+    textarea, input, button {
+      box-sizing: border-box;
+      width: 100%;
+      padding: 10px;
+      font: inherit;
+    }
+
+    textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    button {
+      margin-top: 18px;
+      border: 0;
+      border-radius: 6px;
+      background: #1457d9;
+      color: white;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #0e43aa;
+    }
+
+    #result {
+      margin-top: 20px;
+      padding: 14px;
+      border-radius: 6px;
+      background: #f1f4f8;
+      white-space: pre-line;
+    }
+  </style>
+</head>
+<body>
+  <h1>Monte Carlo Number Guesser</h1>
+  <p>Paste numbers separated by commas, spaces, or new lines.</p>
+
+  <label for="numbers">Your number collection</label>
+  <textarea id="numbers" placeholder="12, 18, 21, 16, 25"></textarea>
+
+  <label for="simulations">Number of simulations</label>
+  <input id="simulations" type="number" min="1" max="1000000" value="10000">
+
+  <button id="guessButton">Guess next value</button>
+
+  <div id="result" aria-live="polite">Your result will appear here.</div>
+
+  <script>
+    const numbersInput = document.querySelector("#numbers");
+    const simulationsInput = document.querySelector("#simulations");
+    const result = document.querySelector("#result");
+
+    function percentile(sortedValues, p) {
+      const index = (sortedValues.length - 1) * p;
+      const lower = Math.floor(index);
+      const upper = Math.ceil(index);
+
+      if (lower === upper) return sortedValues[lower];
+
+      const fraction = index - lower;
+      return sortedValues[lower] * (1 - fraction) +
+             sortedValues[upper] * fraction;
+    }
+
+    document.querySelector("#guessButton").addEventListener("click", () => {
+      const rawValues = numbersInput.value.trim();
+      const simulationCount = Number(simulationsInput.value);
+      if (!rawValues) {
+        result.textContent = "Enter at least one integer.";
+        return;
+      }
+
+      const tokens = rawValues.split(/[,\s]+/);
+
+      if (!tokens.every(token => /^[+-]?\d+$/.test(token))) {
+        result.textContent = "Enter integers only, separated by commas, spaces, or new lines.";
+        return;
+      }
+
+      const numbers = tokens.map(Number);
+
+      if (!numbers.every(Number.isSafeInteger)) {
+        result.textContent = "Enter integers within JavaScript's safe integer range.";
+        return;
+    }
+
+
+      const outcomes = Array.from({ length: simulationCount }, () => {
+        const randomIndex = Math.floor(Math.random() * numbers.length);
+        return numbers[randomIndex];
+      }).sort((a, b) => a - b);
+
+      const average = outcomes.reduce((sum, value) => sum + value, 0)
+        / outcomes.length;
+
+      result.textContent =
+        `Estimated value: ${average.toFixed(2)}\n` +
+        `Middle 80% of simulations: ${percentile(outcomes, 0.10).toFixed(2)}–` +
+        `${percentile(outcomes, 0.90).toFixed(2)}\n` +
+        `Input values: ${numbers.length} | Simulations: ${simulationCount}`;
+    });
+  </script>
+</body>
+</html>

@@ -34,9 +34,10 @@ void WriteText(char *text, size_t capacity) {
 
     text[count] = '\0'; // Null-terminate the string
 
-    printf("You entered: %s\n", text);
+    printf("You Entered: %s\n", text);
     WriteReverse(text, count);
 }
+
 int main(){
     size_t capacity = 4; 
     char *text = (char *)malloc(capacity * sizeof(char));
